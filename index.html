@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A tribute to Bhagat Singh - revolutionary, writer, and a young voice in India&#8217;s freedom movement.">
+  <title>Bhagat Singh - A Life of Courage</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182323;
+      --muted: #596967;
+      --paper: #fbfaf6;
+      --surface: #fffefb;
+      --green: #315c4b;
+      --saffron: #d78645;
+      --line: #e5e5dc;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.7; }
+    a { color: inherit; }
+    .topbar { height: 5px; background: linear-gradient(90deg, #d68b43 0 33.33%, #fff 33.33% 66.66%, #47755d 66.66%); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { text-decoration: none; font: 700 17px var(--serif); letter-spacing: .02em; }
+    .brand span { color: var(--saffron); }
+    nav { display: flex; gap: 26px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
+    nav a:hover { color: var(--green); }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 68px; padding: 82px 0 74px; }
+    .eyebrow { color: var(--green); font-size: 11px; letter-spacing: .18em; font-weight: 800; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 15px 0 20px; font: 500 clamp(46px, 6vw, 76px)/1.02 var(--serif); letter-spacing: -.045em; }
+    h1 em { color: var(--green); font-weight: 400; }
+    .intro { max-width: 560px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; gap: 14px; align-items: center; margin-top: 30px; }
+    .button { display: inline-block; padding: 12px 20px; border-radius: 3px; background: var(--green); color: white; text-decoration: none; font-weight: 650; font-size: 13px; }
+    .text-link { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .portrait-card { position: relative; padding: 18px 18px 44px; background: #e9ece5; transform: rotate(1.5deg); }
+    .portrait { display: flex; min-height: 365px; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(ellipse at 50% 36%, #f7ead8 0 17%, transparent 17.5%), linear-gradient(160deg, #d6ddd2, #aab8a7); }
+    .portrait img { width: 100%; height: 365px; object-fit: cover; object-position: center 25%; display: block; }
+    .photo-caption { position: absolute; bottom: 12px; left: 22px; color: #526157; font: italic 13px var(--serif); }
+    .caption-note { position: absolute; right: -23px; top: 42px; writing-mode: vertical-rl; color: #5e7065; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 auto 74px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .fact { padding: 22px 20px; border-right: 1px solid var(--line); }
+    .fact:last-child { border: 0; }
+    .fact strong { display: block; color: var(--green); font: 600 23px var(--serif); }
+    .fact span { color: var(--muted); font-size: 12px; }
+    section { scroll-margin-top: 24px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 30px; }
+    h2 { margin: 8px 0 0; font: 500 clamp(32px, 4vw, 45px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .section-heading p { max-width: 390px; margin: 0; color: var(--muted); font-size: 14px; }
+    .story { display: grid; grid-template-columns: .72fr 1.28fr; gap: 72px; padding: 10px 0 88px; }
+    .story-aside { padding-top: 10px; }
+    .story-aside blockquote { margin: 0; padding: 22px 0 22px 22px; border-left: 2px solid var(--saffron); color: var(--green); font: italic 23px/1.45 var(--serif); }
+    .story-aside cite { display: block; margin-top: 13px; color: var(--muted); font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+    .story-copy p { margin: 0 0 18px; color: #465451; }
+    .timeline-section { padding: 76px 0 84px; background: #f0f1eb; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 44px; }
+    .milestone { position: relative; padding: 22px 24px 0 0; border-top: 1px solid #bdc8bc; }
+    .milestone::before { position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--saffron); content: ''; }
+    .milestone time { color: var(--green); font: 700 14px var(--sans); }
+    .milestone h3 { margin: 10px 0 6px; font: 600 20px var(--serif); }
+    .milestone p { margin: 0; color: var(--muted); font-size: 13px; }
+    .legacy { padding: 84px 0; }
+    .legacy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+    .legacy-card { padding: 25px; border: 1px solid var(--line); background: var(--surface); }
+    .legacy-card .number { color: var(--saffron); font: 500 28px var(--serif); }
+    .legacy-card h3 { margin: 13px 0 7px; font: 600 21px var(--serif); }
+    .legacy-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .closing { padding: 62px 24px; background: var(--green); color: #fff; text-align: center; }
+    .closing p { max-width: 680px; margin: 12px auto 0; color: #e1e9e1; font: italic clamp(20px, 3vw, 29px)/1.45 var(--serif); }
+    .closing .eyebrow { color: #e8b67f; }
+    footer { padding: 23px 0; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav { gap: 16px; }
+      .hero { grid-template-columns: 1fr; gap: 38px; padding: 58px 0 50px; }
+      .portrait-card { max-width: 420px; justify-self: center; }
+      .portrait { min-height: 300px; }
+      .portrait img { height: 300px; }
+      .facts { grid-template-columns: repeat(2, 1fr); margin-bottom: 55px; }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .story { grid-template-columns: 1fr; gap: 26px; padding-bottom: 60px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
+      .legacy-grid { grid-template-columns: 1fr; }
+      .timeline-section, .legacy { padding: 60px 0; }
+    }
+    @media (max-width: 400px) { nav { gap: 11px; } nav a { font-size: 12px; } .timeline { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="topbar" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">A LIFE <span>OF</span> COURAGE</a>
+      <nav aria-label="Main navigation">
+        <a href="#story">The story</a><a href="#timeline">A lifetime</a><a href="#legacy">Legacy</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap" id="home">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">A tribute to a fearless voice for freedom</div>
+          <h1 id="page-title">Bhagat<br><em>Singh</em></h1>
+          <p class="intro">Revolutionary. Thinker. Writer. A young man from Punjab whose courage and ideas became part of India?s freedom struggle.</p>
+          <div class="hero-actions"><a class="button" href="#story">Discover his story</a><a class="text-link" href="#timeline">Explore the timeline â†“</a></div>
+        </div>
+        <div class="portrait-card" aria-label="Illustrated portrait of Bhagat Singh">
+          <div class="portrait">
+            <img src="bhagat-singh.jpg" alt="Bhagat Singh, photographed in 1929" loading="lazy">
+          </div>
+          <span class="photo-caption">A young revolutionary who dared to question</span>
+          <span class="caption-note">1907 - 1931</span>
+        </div>
+      </section>
+      <div class="facts" aria-label="Quick facts">
+        <div class="fact"><strong>1907</strong><span>Born in Punjab</span></div>
+        <div class="fact"><strong>23</strong><span>Years of life</span></div>
+        <div class="fact"><strong>1928</strong><span>Joined the HSRA</span></div>
+        <div class="fact"><strong>23 March</strong><span>Remembered as Shaheed Diwas</span></div>
+      </div>
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="story-aside">
+          <div class="eyebrow">The story</div>
+          <blockquote>&ldquo;Revolution is an inalienable right of mankind. Freedom is an imperishable birthright of all.&rdquo;<cite>- Bhagat Singh</cite></blockquote>
+        </div>
+        <div class="story-copy">
+          <h2 id="story-title">A life shaped by conviction</h2>
+          <p>Bhagat Singh was born on 28 September 1907 in Banga, in the Lyallpur district of Punjab (now in Pakistan), into a family involved in the freedom movement. The Jallianwala Bagh massacre in 1919 and the wider struggle against colonial rule shaped his political outlook from a young age.</p>
+          <p>He left college to join the national movement and became associated with the Hindustan Republican Association, later renamed the Hindustan Socialist Republican Association (HSRA). In 1926 he helped establish the Naujawan Bharat Sabha, which sought to inspire young people and promote independence. Singh wrote about colonialism, social justice, and revolution, grounding his activism in study and debate.</p>
+          <p>In 1928, Singh and fellow revolutionaries planned an action against British police officials after the death of Lala Lajpat Rai. In 1929 he and Batukeshwar Dutt threw non-lethal bombs in the Central Legislative Assembly to protest repressive laws, then stayed to face arrest and use the trial to share their political message. Bhagat Singh, Rajguru, and Sukhdev were executed in Lahore on 23 March 1931. He was 23.</p>
+        </div>
+      </section>
+    </div>
+    <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <div class="section-heading"><div><div class="eyebrow">A lifetime of milestones</div><h2 id="timeline-title">From Punjab to the freedom movement</h2></div><p>His short life joined bold protest with reading, writing, and a vision of a free and just society.</p></div>
+        <div class="timeline">
+          <article class="milestone"><time datetime="1907">1907</time><h3>Born in Punjab</h3><p>Born in Banga, Punjab, into a family connected with the independence movement.</p></article>
+          <article class="milestone"><time datetime="1926">1926</time><h3>Organising the youth</h3><p>Helped found the Naujawan Bharat Sabha, encouraging young people to join the freedom movement.</p></article>
+          <article class="milestone"><time datetime="1929">1929</time><h3>On trial for protest</h3><p>With Batukeshwar Dutt, protested in the Central Legislative Assembly and used the trial to voice their cause.</p></article>
+          <article class="milestone"><time datetime="1931">23 March 1931</time><h3>Shaheed Diwas</h3><p>Executed in Lahore alongside Rajguru and Sukhdev. He was 23 years old.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="legacy wrap" id="legacy" aria-labelledby="legacy-title">
+      <div class="section-heading"><div><div class="eyebrow">What he left with us</div><h2 id="legacy-title">A legacy still in motion</h2></div><p>His courage, writing, and commitment to independence continue to be remembered across generations.</p></div>
+      <div class="legacy-grid">
+        <article class="legacy-card"><span class="number">01</span><h3>Courage to resist</h3><p>He faced colonial rule openly and accepted the consequences of protest with conviction.</p></article>
+        <article class="legacy-card"><span class="number">02</span><h3>A life of ideas</h3><p>His essays and prison writings reflected deep study, political thought, and a belief in social change.</p></article>
+        <article class="legacy-card"><span class="number">03</span><h3>A shared remembrance</h3><p>Alongside Rajguru and Sukhdev, Bhagat Singh is remembered each year on 23 March as a martyr of the freedom struggle.</p></article>
+      </div>
+    </section>
+    <section class="closing" aria-label="Closing tribute">
+      <div class="eyebrow">In remembrance</div>
+      <p>â€œGreat dreams of great dreamers are always transcended.â€</p>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>A tribute to Bhagat Singh - 1907-1931</span><span>Made with respect and remembrance</span></div></footer>
+</body>
+</html>
+
